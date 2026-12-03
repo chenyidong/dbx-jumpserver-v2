@@ -1,0 +1,18 @@
+{
+  "name": "dbx-jumpserver-v2",
+  "version": "0.2.3",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.28.5",
+  "type": "module",
+  "scripts": {
+    "dev": "dbx-plugin dev --path .",
+    "package": "dbx-plugin package .",
+    "test:ui": "node --test --test-isolation=none tests/ui.test.mjs",
+    "test:browser": "node tests/sandbox.browser.mjs"
+  },
+  "devDependencies": {
+    "@dbx-app/plugin-cli": "0.1.10",
+    "jsdom": "26.1.0"
+  }
+}
