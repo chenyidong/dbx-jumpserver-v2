@@ -17,7 +17,7 @@
           <button id="profile-delete" type="button" class="secondary" disabled>删除</button>
         </div>
         <p id="profile-count" class="hint"></p>
-        <p class="hint">一个 JumpServer 可保存多组数据库凭证配置。每个配置独立记住组织、数据库、系统账号和目标 DBX 连接；切换后即可一键刷新，不会保存临时密码。</p>
+        <p class="hint">一个 JumpServer 可保存多组数据库凭证配置。每个配置独立记住组织、数据库、系统账号、数据库密码和目标 DBX 连接；切换后即可一键刷新。密码仅保存在本机插件配置中。</p>
       </section>
       <section aria-labelledby="source-heading">
         <div class="section-title"><span>2</span><h2 id="source-heading">选择数据库</h2></div>
@@ -26,7 +26,7 @@
         <label>数据库资源<select id="resource" required><option value="">先选择组织，再加载资源</option></select></label>
         <label>系统账号<select id="account" required><option value="">先选择数据库资源</option></select></label>
         <label>数据库密码（手动登录模式必填）<input id="db-password" type="password" placeholder="系统账号为“手动输入”时，填写数据库里该账号的真实密码" maxlength="256" autocomplete="new-password"></label>
-        <p class="hint">手动输入模式下 JumpServer 不保存密码，只有临时缓存 5 分钟。填写后插件会先写入该缓存，再创建令牌；密码不保存到配置里。自动托管模式无需填写。</p>
+        <p class="hint">手动输入模式下 JumpServer 不保存密码，只有临时缓存 5 分钟。填写后插件会先写入该缓存，再创建令牌。密码会保存在本机插件配置中以便复用，自动托管模式无需填写。</p>
         <p class="hint">支持 MySQL、MariaDB、PostgreSQL 和 SQL Server。找不到数据库时，请检查组织和“应用 / 资产”类型。</p>
       </section>
       <section aria-labelledby="target-heading">

@@ -3,7 +3,7 @@
   "manifest_version": 1,
   "id": "io.github.misaka10091.jumpserver.v2",
   "name": "JumpServer v2",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "publisher": "dbx-jumpserver-v2",
   "description": "适配 JumpServer v2.x 的临时凭证插件：兼容 v2 smart 接口的分协议端口字段。",
   "icon": "assets/plugin.svg",

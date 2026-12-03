@@ -6,7 +6,7 @@
   const MAX_PROFILES = 50;
   const MAX_PROFILE_NAME = 64;
   const MAX_VALUE = 256;
-  const EMPTY_SELECTION = { orgId: '', kind: 'application', resourceId: '', accountId: '', targetId: '', targetType: '', database: '', updateEndpoint: false };
+  const EMPTY_SELECTION = { orgId: '', kind: 'application', resourceId: '', accountId: '', targetId: '', targetType: '', database: '', dbPassword: '', updateEndpoint: false };
   const state = {
     connectionId: '', busy: false, action: '', resources: [], accounts: [], targets: [],
     service: null, profiles: [], activeId: '', profileDialog: null, preview: null, epoch: 0, migrated: false,
@@ -68,7 +68,7 @@
       orgId: bounded(input.orgId), kind: input.kind === 'asset' ? 'asset' : 'application',
       resourceId: bounded(input.resourceId), accountId: bounded(input.accountId),
       targetId: bounded(input.targetId), targetType: bounded(input.targetType, 32),
-      database: bounded(input.database), updateEndpoint: !!input.updateEndpoint,
+      database: bounded(input.database), dbPassword: bounded(input.dbPassword), updateEndpoint: !!input.updateEndpoint,
     };
   }
   function newProfileId() {
@@ -222,6 +222,7 @@
     clearPreview();
     $('kind').value = saved.kind;
     $('database').value = saved.database;
+    $('db-password').value = saved.dbPassword;
     $('update-endpoint').checked = saved.updateEndpoint;
     $('search').value = '';
     const org = state.service?.organizations.find((item) => item.id === saved.orgId);
@@ -400,6 +401,7 @@
   $('account').addEventListener('change', () => { clearPreview(); refreshTargets(); updateButtons(); persistChange(); });
   $('target').addEventListener('change', () => { clearPreview(); targetHint(); persistChange(); });
   $('database').addEventListener('change', () => { clearPreview(); persistChange(); });
+  $('db-password').addEventListener('change', () => { clearPreview(); persistChange(); });
   $('update-endpoint').addEventListener('change', () => { clearPreview(); targetHint(); persistChange(); });
   $('profile-select').addEventListener('change', () => { void switchProfile($('profile-select').value); });
   $('profile-new').addEventListener('click', () => openProfileDialog('create'));

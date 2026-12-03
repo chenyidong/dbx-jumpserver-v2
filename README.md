@@ -4,7 +4,7 @@
 
 > **本 fork 的改动**：原插件从 smart 接口只读取 `magnus_listen_db_port`（JumpServer v5 字段），在 v2.x 上拿不到端口，报「未返回有效的 magnus_listen_db_port」。本版在 `backend/jumpserver.go` 的 `databaseEndpoint()` 中增加了 v2 兼容：端口为 0 时回退读取 `mysql_port` / `mariadb_port` / `postgresql_port`。仅此一处逻辑改动，其余沿用原插件。适用于 JumpServer v2.23.1 等 v2.x。
 
-> **状态：`0.2.3` 候选版，尚未发布到 DBX 商店。** 当前产物是未签名候选包，正式安装需要经过 DBX Store 或私有插件仓库的签名流程。
+> **状态：`0.2.4` 候选版，尚未发布到 DBX 商店。** 当前产物是未签名候选包，正式安装需要经过 DBX Store 或私有插件仓库的签名流程。
 
 ## 功能
 
